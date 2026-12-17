@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-touch-icon" href="./icon.svg" />
+  <meta name="theme-color" content="#091016" />
+  <title>霓虹倖存者 — Neon Survivors</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./style.css?v=1" />
+</head>
+<body>
+  <div class="game-root">
+    <!-- Fullscreen Arena Canvas -->
+    <canvas id="arenaCanvas" aria-label="霓虹倖存者戰場"></canvas>
+
+    <!-- Full-Width Top XP Bar (Classic Vampire Survivors Style!) -->
+    <div class="xp-strip">
+      <div id="xpFill" class="xp-fill"></div>
+      <span id="lvlBadge" class="lvl-badge">LV 1</span>
+    </div>
+
+    <!-- Top Floating HUD -->
+    <header class="hud-top">
+      <div id="loadoutBar" class="loadout-bar"></div>
+
+      <div class="timer-box">
+        <div id="timeVal" class="time-val">00:00</div>
+        <div class="kill-row">
+          <span>💀 <strong id="killVal">0</strong></span>
+          <span class="sep">|</span>
+          <span>🏆 <strong id="bestKillVal">0</strong></span>
+        </div>
+      </div>
+
+      <div class="hud-tools">
+        <button id="btnPause" class="icon-btn" type="button" title="暫停">⏸️</button>
+        <button id="btnMusic" class="icon-btn" type="button" title="背景音樂">🎵</button>
+        <button id="btnSfx" class="icon-btn" type="button" title="音效">🔊</button>
+      </div>
+    </header>
+
+    <!-- Giant Boss HP Bar -->
+    <div id="bossBarWrap" class="boss-wrap hidden">
+      <div class="boss-title-row">
+        <span id="bossName">👑 TITAN OVERLORD</span>
+        <span id="bossHpTxt">1500 / 1500</span>
+      </div>
+      <div class="boss-track"><div id="bossHpFill" class="boss-fill"></div></div>
+    </div>
+
+    <!-- Center Event Toast -->
+    <div id="toastEl" class="toast hidden"></div>
+
+    <!-- Start Menu Overlay -->
+    <div id="menuOverlay" class="overlay">
+      <div class="modal-card">
+        <div class="modal-tag">REVERSE BULLET HELL · ROGUELITE</div>
+        <h1 class="modal-title">NEON SURVIVORS</h1>
+        <p class="modal-sub">單指走位 × 全自動武器 × 三選一割草超進化</p>
+
+        <div class="opt-group">
+          <div class="opt-label">選擇初始神兵</div>
+          <div id="weaponPicker" class="pick-grid cols-3">
+            <button class="pick-btn active" type="button" data-weapon="prism">
+              <span class="p-ico">💎</span>
+              <strong>折射稜鏡</strong>
+              <small>全屏反彈穿刺</small>
+            </button>
+            <button class="pick-btn" type="button" data-weapon="cannon">
+              <span class="p-ico">🔥</span>
+              <strong>爆裂火砲</strong>
+              <small>索敵範圍轟炸</small>
+            </button>
+            <button class="pick-btn" type="button" data-weapon="orbit">
+              <span class="p-ico">🔴</span>
+              <strong>環繞光輪</strong>
+              <small>貼身高速絞殺</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="opt-group">
+          <div class="opt-label">對局模式</div>
+          <div id="modePicker" class="pick-grid cols-2">
+            <button class="pick-btn active" type="button" data-mode="rush">
+              <strong>⚡ 5 分鐘爽局</strong>
+              <small>高速升級・決戰終極魔王</small>
+            </button>
+            <button class="pick-btn" type="button" data-mode="endless">
+              <strong>♾️ 無盡割草</strong>
+              <small>無限潮水・挑戰最高擊殺</small>
+            </button>
+          </div>
+        </div>
+
+        <button id="btnStart" class="primary-btn" type="button">▶ 開始割草</button>
+        <p class="ctrl-hint">手機：任意處單指滑動移動 ｜ 電腦：WASD／滑鼠拖曳／Xbox 搖桿</p>
+      </div>
+    </div>
+
+    <!-- Level-Up 3-Choice Upgrade Overlay -->
+    <div id="levelOverlay" class="overlay hidden">
+      <div class="upgrade-card">
+        <div id="upgTag" class="modal-tag gold">LEVEL UP!</div>
+        <h2 id="upgTitle" class="upg-title">選擇一項強化</h2>
+        <div id="upgChoices" class="upg-list"></div>
+        <div class="upg-hint">點擊卡片選擇（電腦可按 1 / 2 / 3 或搖桿 A）</div>
+      </div>
+    </div>
+
+    <!-- Victory / Game Over Overlay -->
+    <div id="endOverlay" class="overlay hidden">
+      <div class="modal-card">
+        <div id="endTag" class="modal-tag">SURVIVAL COMPLETE</div>
+        <h2 id="endTitle" class="modal-title">黎明降臨！</h2>
+        <div class="stat-grid">
+          <div><span>存活時間</span><strong id="endTime">00:00</strong></div>
+          <div><span>擊殺怪物</span><strong id="endKills">0</strong></div>
+          <div><span>最終等級</span><strong id="endLevel">LV 1</strong></div>
+          <div><span>歷史最高殺</span><strong id="endBest">0</strong></div>
+        </div>
+        <div class="end-btns">
+          <button id="btnAgain" class="primary-btn" type="button">↺ 再爽一局</button>
+          <button id="btnHome" class="sec-btn" type="button">⚙️ 回選單換武器</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./audio.js?v=1"></script>
+  <script src="./game.js?v=1"></script>
+</body>
+</html>

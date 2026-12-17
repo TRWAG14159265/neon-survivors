@@ -1,0 +1,16 @@
+{
+  "name": "霓虹倖存者 — Neon Survivors",
+  "short_name": "Neon Survivors",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#091016",
+  "theme_color": "#091016",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

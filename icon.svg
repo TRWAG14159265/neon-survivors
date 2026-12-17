@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#132533"/>
+      <stop offset="100%" stop-color="#070d12"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <!-- Bouncing neon runetracer beams -->
+  <path d="M16 26 L112 96 L28 112" stroke="#38bdf8" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85"/>
+  <path d="M112 22 L20 74 L102 114" stroke="#e879f9" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+  <!-- Orbital ring & fiery orbs -->
+  <circle cx="64" cy="64" r="34" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 6" fill="none" opacity="0.6"/>
+  <circle cx="64" cy="30" r="8" fill="#fb7185"/>
+  <circle cx="98" cy="64" r="8" fill="#fb7185"/>
+  <circle cx="64" cy="98" r="8" fill="#fb7185"/>
+  <circle cx="30" cy="64" r="8" fill="#fb7185"/>
+  <!-- Survivor hero core -->
+  <circle cx="64" cy="64" r="14" fill="#0f172a" stroke="#fde047" stroke-width="3.5"/>
+  <circle cx="64" cy="64" r="6" fill="#38bdf8"/>
+</svg>
